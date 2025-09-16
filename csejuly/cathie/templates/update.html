@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+        <nav class="bg-blue-500 text-white p-2 flex justify-between font-semibold">
+        <div class="flex gap-2">
+            <a href="/">Home</a>
+        </div>
+        <a href="/add" class="text-gray-200">Add Record</a>
+    </nav>
+
+    <h1>hello Catherine</h1> <br><br>
+    
+    <div class="flex flex-col gap-2 mx-auto max-w-[400px] p-4 shadow-lg my-8 rounded bg-white">
+        <div class="flex gap-2">
+            <a href="/edit/{{ selected.id }}" class="px-2 py-1 bg-blue-500 text-white rounded">Edit</a>
+            <a href="/update/{{ selected.id }}" class="px-2 py-1 bg-green-500 text-white rounded">Update status</a>
+            <a href="/delete/{{ student.id }}" class="px-2 py-1 bg-red-500 text-white rounded">Delete</a>
+        </div>
+        <div>
+            <p class="text-grey-500 text-xs">Student ID</p>
+            <h1 class="font-semibold text-lg">#{{ selected.id }}</h1>
+        </div>
+
+        <div>
+            <p class="text-grey-500 text-xs">Name</p>
+            <h1 class="font-semibold text-lg">{{ selected.name }}</h1>
+        </div>
+        <div >
+            <p class="text-grey-500 text-xs">Course unit</p>
+            <h1 class="font-semibold text-lg">{{ selected.course_unit }}</h1>
+        </div>
+        <div >
+            <p class="text-grey-500 text-xs">Date</p>
+            <h1 class="font-semibold text-lg">{{ selected.date }}</h1>
+        </div>
+        <form action="/update/{{ selected.id }}" method="post" class="flex flex-col">
+            {% csrf_token %}
+            <label for="status">status</label>
+            <select name="status" id="" class="rounde border p-2">
+                <option value="True">Present</option>
+                <option value="False">Absent</option>
+            </select>
+            <button class="bg-blue-500 text-white">Update</button>
+        </form>
+    </div>
+
+
+</body>
+
+</html>
